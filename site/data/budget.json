@@ -1,0 +1,10 @@
+{
+  "budget_usd": 200,
+  "updated": "2026-12-24",
+  "note": "概算値",
+  "members": [
+    { "id": "pm", "name": "星野 まどか", "role": "PM", "color": "#e07a2f", "spent_usd": 0, "source": "estimate" },
+    { "id": "eng", "name": "鉄山 剛", "role": "Engineer", "color": "#2f6fb0", "spent_usd": 0, "source": "estimate" },
+    { "id": "design", "name": "花園 リコ", "role": "Designer", "color": "#2f9e6e", "spent_usd": 0, "source": "estimate" }
+  ]
+}

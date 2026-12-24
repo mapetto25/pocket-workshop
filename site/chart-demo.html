@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予算グラフ デモ</title>
+</head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem">
+<h1>Claude予算 消費内訳</h1>
+<div id="budget-chart">読み込み中…</div>
+<script src="js/budget-chart.js"></script>
+<script>
+var box = document.getElementById('budget-chart');
+fetch('data/budget.json')
+  .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function (d) {
+    // ?demo=1 でダミー値を表示（確認用）
+    if (location.search.indexOf('demo=1') >= 0) { d.members[0].spent_usd = 30; d.members[1].spent_usd = 55.5; d.members[2].spent_usd = 12; }
+    renderBudgetChart(box, d);
+  })
+  .catch(function (e) { box.textContent = '予算データを読み込めませんでした（' + e.message + '）'; });
+</script>
+</body>
+</html>
