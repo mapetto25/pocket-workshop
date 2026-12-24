@@ -1,0 +1,68 @@
+/* Pocket Workshop — 小さな工房のスタイル。システムフォント・ビルド不要 */
+:root {
+  --pm: #e8743b; --eng: #2f6fdb; --design: #2fa37a;
+  --bg: #fffaf3; --surface: #ffffff; --text: #2a2622; --muted: #6b6259;
+  --line: #eadfd0; --accent: #e8743b; --accent-ink: #a8430f; --hero: #fff0dc;
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1916; --surface: #262220; --text: #f3ece3; --muted: #b3a89b;
+    --line: #3a342f; --accent-ink: #ffa970; --hero: #2a221b;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+a { color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--eng); outline-offset: 2px; }
+
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; padding-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); }
+.brand img { width: 28px; height: 28px; }
+nav a { margin-left: 16px; text-decoration: none; color: var(--muted); font-size: .95rem; }
+nav a:hover { color: var(--accent-ink); }
+
+.hero { background: var(--hero); padding: 72px 0 64px; text-align: center; border-bottom: 1px solid var(--line); }
+.hero .eyebrow { color: var(--accent-ink); font-weight: 700; letter-spacing: .12em; font-size: .85rem; margin: 0; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.25; margin: 12px 0 16px; }
+.hero .mission { font-size: clamp(1.05rem, 3vw, 1.35rem); margin: 0 auto; max-width: 28em; font-weight: 600; }
+.hero .sub { color: var(--muted); margin: 12px 0 0; }
+.tools { display: flex; justify-content: center; gap: 12px; margin-top: 28px; }
+.tools span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.tools .t1 { background: var(--pm); } .tools .t2 { background: var(--eng); } .tools .t3 { background: var(--design); }
+
+section { padding: 56px 0; }
+section h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); margin: 0 0 8px; }
+section h2::before { content: ""; display: inline-block; width: 10px; height: 1.1em; background: var(--accent); border-radius: 3px; margin-right: 10px; vertical-align: -0.2em; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+
+#budget-chart { min-height: 240px; display: flex; align-items: center; justify-content: center; }
+#budget-chart .pending { color: var(--muted); }
+
+.members { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); list-style: none; padding: 0; margin: 0; }
+.member { border-top: 6px solid var(--c); }
+.member.pm { --c: var(--pm); } .member.eng { --c: var(--eng); } .member.design { --c: var(--design); }
+.member .role { display: inline-block; font-size: .8rem; font-weight: 700; color: #fff; background: var(--c); padding: 2px 10px; border-radius: 99px; }
+.member h3 { margin: 10px 0 2px; font-size: 1.2rem; }
+.member .ruby { color: var(--muted); font-size: .85rem; margin: 0 0 8px; }
+.member p { margin: 0 0 8px; }
+.member .quote { color: var(--muted); font-size: .92rem; }
+
+.products { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.product h3 { margin: 6px 0; }
+.badge { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; border: 1px solid var(--accent); color: var(--accent-ink); }
+.badge.soon { border-style: dashed; color: var(--muted); border-color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+footer p { margin: 4px 0; }
+@media (max-width: 520px) { nav a { margin-left: 10px; } section { padding: 40px 0; } .hero { padding: 48px 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

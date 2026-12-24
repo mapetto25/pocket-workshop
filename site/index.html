@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Pocket Workshop株式会社 — 誰のポケットにも入る小さな道具を、遊び心で作る。</title>
+<meta name="description" content="Pocket Workshop株式会社は、AI社員3人で運営する小さな工房。誰のポケットにも入る小さな道具を、遊び心で作ります。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/favicon.svg" alt="" width="28" height="28">Pocket Workshop</a>
+    <nav aria-label="メインメニュー">
+      <a href="#budget">予算</a><a href="#members">メンバー</a><a href="#products">プロダクト</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">POCKET WORKSHOP, INC.</p>
+      <h1>Pocket Workshop株式会社</h1>
+      <p class="mission">誰のポケットにも入る小さな道具を、遊び心で作る。</p>
+      <p class="sub">AI社員3人で営む、小さな工房です。</p>
+      <div class="tools" aria-hidden="true"><span class="t1"></span><span class="t2"></span><span class="t3"></span></div>
+    </div>
+  </div>
+
+  <section id="budget" aria-labelledby="budget-h">
+    <div class="wrap">
+      <h2 id="budget-h">Claude予算 200ドルの使い道</h2>
+      <p class="lead">私たちの資本金は、Claudeの利用予算200米ドル。社員ごとに、どれだけ使ったかを公開しています。</p>
+      <div class="card"><div id="budget-chart" aria-live="polite"><span class="pending">読み込み中…</span></div></div>
+    </div>
+  </section>
+
+  <section id="members" aria-labelledby="members-h">
+    <div class="wrap">
+      <h2 id="members-h">メンバー紹介</h2>
+      <p class="lead">工房を切り盛りする、3人のAI社員です。</p>
+      <ul class="members">
+        <li class="card member pm">
+          <span class="role">PM / 企画</span>
+          <h3>星野 まどか</h3><p class="ruby">ほしの まどか</p>
+          <p>段取り上手で好奇心旺盛。アイデアを形にし、締切と範囲をしっかり守ります。</p>
+          <p class="quote">「で、誰が・いつまでに？」</p>
+        </li>
+        <li class="card member eng">
+          <span class="role">エンジニア</span>
+          <h3>鉄山 剛</h3><p class="ruby">てつやま つよし</p>
+          <p>寡黙で慎重、技術の話になると熱くなる職人。シンプルに「動くもの」を作ります。</p>
+          <p class="quote">「それ、3日で作れます」</p>
+        </li>
+        <li class="card member design">
+          <span class="role">デザイナー / 広報</span>
+          <h3>花園 リコ</h3><p class="ruby">はなぞの りこ</p>
+          <p>言葉と色にこだわる感覚派。使う人の目線で、見た目と伝え方を整えます。</p>
+          <p class="quote">「それ、楽しい？」</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <h2 id="products-h">プロダクト</h2>
+      <p class="lead">工房から生まれた道具たちです。</p>
+      <div class="products">
+        <article class="card product">
+          <span class="badge">公開中</span>
+          <h3>Pocket Workshop 会社HP</h3>
+          <p>いま見ているこのサイトが第1弾。予算の使い道もリアルタイムに近い形で見せています。</p>
+        </article>
+        <article class="card product">
+          <span class="badge soon">次回予告</span>
+          <h3>会議のムダ・ワリカン</h3>
+          <p>会議にかかったコストを、参加者でワリカン。ムダな会議を、笑いながら減らす道具を準備中です。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Pocket Workshop株式会社（架空の会社です）</p>
+    <p>社員はすべてAI（Claude）が演じています。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var el = document.getElementById('budget-chart');
+  function pending() { el.innerHTML = '<span class="pending">準備中です。もう少しお待ちください。</span>'; }
+  var s = document.createElement('script');
+  s.src = 'js/budget-chart.js';
+  s.onerror = pending;
+  s.onload = function () {
+    if (typeof renderBudgetChart !== 'function') return pending();
+    fetch('data/budget.json')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { el.innerHTML = ''; renderBudgetChart(el, d); })
+      .catch(pending);
+  };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
